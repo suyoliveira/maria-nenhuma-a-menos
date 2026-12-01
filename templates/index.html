@@ -44,7 +44,7 @@
     border-radius: 68px;
     background: #0a0a0c;
     box-shadow:
-      0 0 0 3px #8e8a96,          
+      0 0 0 3px #8e8a96,
       0 0 0 5px #2b2931,
       0 40px 80px rgba(0,0,0,.55);
     transform-origin: center center;
@@ -81,7 +81,6 @@
     position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
     width: 140px; height: 5px; border-radius: 3px; background: var(--tinta); z-index: 5;
   }
-
 
   .topo {
     display: flex; align-items: center; gap: 12px;
@@ -169,7 +168,6 @@
   .emergencia .num { font-size: 22px; font-weight: 800; color: var(--roxo); }
   .emergencia .nome { font-size: 12px; line-height: 1.25; color: var(--suave); font-weight: 500; }
 
-
   @media (max-width: 480px) {
     body { background: var(--fundo); overflow: auto; }
     .iphone { width: 100%; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; background: none; transform: none !important; }
@@ -237,7 +235,6 @@
 </div>
 
 <script>
-
 const iphone = document.getElementById('iphone');
 function ajustar() {
   if (window.innerWidth <= 480) { iphone.style.transform = 'none'; return; }
@@ -247,7 +244,6 @@ function ajustar() {
 window.addEventListener('resize', ajustar);
 ajustar();
 
-
 const horaEl = document.getElementById('hora');
 function atualizarHora() {
   const d = new Date();
@@ -256,13 +252,11 @@ function atualizarHora() {
 atualizarHora();
 setInterval(atualizarHora, 30000);
 
-
 const btn      = document.getElementById('btnPanico');
 const statusEl = document.getElementById('status');
 const links    = document.getElementById('links');
 
-
-const CONTATOS = ["", ""];   // só números, DDD + número
+const CONTATOS = {{ contatos_sos | tojson }};
 const NOME_USUARIA = "Suyane (usuária do app)";
 
 function obterLocalizacao() {

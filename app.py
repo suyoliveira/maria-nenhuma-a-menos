@@ -41,7 +41,9 @@ def enviar_telegram(mensagem: str) -> bool:
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    raw = os.environ.get("CONTATOS_SOS", "")
+    contatos = [n.strip() for n in raw.split(",") if n.strip()]
+    return render_template("index.html", contatos_sos=contatos)
 
 
 @app.route("/api/panico", methods=["POST"])
@@ -49,7 +51,7 @@ def panico():
     dados    = request.get_json(silent=True) or {}
     lat      = dados.get("lat")
     lng      = dados.get("lng")
-    contatos = dados.get("contatos", [])      
+    contatos = dados.get("contatos", [])
     nome     = dados.get("nome", "Uma mulher")
 
     if lat is None or lng is None:
@@ -67,10 +69,8 @@ def panico():
         f"Se não conseguir, acione a Polícia (190)."
     )
 
-
     enviado_telegram = enviar_telegram(mensagem)
 
- 
     links = []
     for tel in contatos:
         tel_limpo = "".join(filter(str.isdigit, str(tel)))
