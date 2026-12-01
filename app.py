@@ -49,7 +49,7 @@ def panico():
     dados    = request.get_json(silent=True) or {}
     lat      = dados.get("lat")
     lng      = dados.get("lng")
-    contatos = dados.get("contatos", [])      # ["88999991111", ...]
+    contatos = dados.get("contatos", [])      
     nome     = dados.get("nome", "Uma mulher")
 
     if lat is None or lng is None:
