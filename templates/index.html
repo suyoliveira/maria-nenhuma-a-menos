@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Maria – Nenhuma a menos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo: #5b2a86;
+    --roxo-claro: #efe8f7;
+    --tinta: #1d1530;
+    --suave: #6b6280;
+    --fundo: #f7f4fb;
+    --card: #ffffff;
+    --linha: #e6e0ef;
+    --sos: #d62839;
+    --sos-escuro: #a81d2c;
+    --ok: #1a7f4b;
+    --fonte: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--fonte);
+    color: var(--tinta);
+    background: radial-gradient(circle at 50% 30%, #3a2060, #170c2b 70%);
+    overflow: hidden;
+  }
+
+  /* ===== iPhone ===== */
+  .stage {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .iphone {
+    position: relative;
+    width: 417px; height: 876px; flex-shrink: 0;
+    padding: 12px;
+    border-radius: 68px;
+    background: #0a0a0c;
+    box-shadow:
+      0 0 0 3px #8e8a96,          
+      0 0 0 5px #2b2931,
+      0 40px 80px rgba(0,0,0,.55);
+    transform-origin: center center;
+  }
+
+  .iphone .btn-lado { position: absolute; width: 4px; background: #6f6b78; border-radius: 2px; }
+  .iphone .b-acao   { left: -7px; top: 130px; height: 32px; }
+  .iphone .b-vol1   { left: -7px; top: 190px; height: 58px; }
+  .iphone .b-vol2   { left: -7px; top: 262px; height: 58px; }
+  .iphone .b-power  { right: -7px; top: 220px; height: 92px; }
+
+  .screen {
+    position: relative;
+    width: 393px; height: 852px;
+    border-radius: 56px;
+    background: var(--fundo);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .island {
+    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+    width: 122px; height: 35px; border-radius: 20px; background: #000; z-index: 5;
+  }
+  .statusbar {
+    height: 54px; flex-shrink: 0;
+    background: var(--card);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 34px 0 40px;
+    font-size: 16px; font-weight: 700; color: #000;
+  }
+  .statusbar .icones { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { height: 12px; width: auto; display: block; }
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 5px; border-radius: 3px; background: var(--tinta); z-index: 5;
+  }
+
+
+  .topo {
+    display: flex; align-items: center; gap: 12px;
+    padding: 6px 22px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--linha);
+  }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--roxo); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .logo svg { width: 22px; height: 22px; }
+  .marca b { display: block; font-size: 18px; font-weight: 800; line-height: 1.1; }
+  .marca span { font-size: 13px; color: var(--suave); font-weight: 500; }
+
+  main {
+    flex: 1; overflow-y: auto;
+    padding: 26px 22px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .titulo { text-align: center; }
+  .titulo h1 { font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+  .titulo p { margin: 8px auto 0; font-size: 15px; line-height: 1.5; color: var(--suave); max-width: 32ch; }
+
+  .sos-area {
+    position: relative; width: 240px; height: 240px; flex-shrink: 0;
+    display: grid; place-items: center;
+  }
+  .sos-area::before, .sos-area::after {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(214, 40, 57, .10);
+  }
+  .sos-area::before { inset: 0; }
+  .sos-area::after  { inset: 22px; background: rgba(214, 40, 57, .16); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sos-area::before { animation: respira 3s ease-in-out infinite; }
+  }
+  @keyframes respira { 0%,100% { transform: scale(.94); } 50% { transform: scale(1); } }
+
+  .btn-panico {
+    position: relative; z-index: 1;
+    width: 160px; height: 160px; border-radius: 50%;
+    border: 0; cursor: pointer;
+    background: linear-gradient(160deg, #e5384a, var(--sos-escuro));
+    color: #fff; font-family: var(--fonte);
+    font-size: 40px; font-weight: 800; letter-spacing: 1px;
+    box-shadow: 0 12px 28px rgba(168, 29, 44, .4), inset 0 2px 0 rgba(255,255,255,.25);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn-panico:active:not(:disabled) { transform: scale(.96); box-shadow: 0 6px 16px rgba(168,29,44,.4), inset 0 2px 0 rgba(255,255,255,.25); }
+  .btn-panico:focus-visible { outline: 3px solid var(--roxo); outline-offset: 6px; }
+  .btn-panico:disabled { opacity: .65; cursor: wait; }
+
+  .status {
+    display: none; width: 100%;
+    padding: 14px 16px; border-radius: 14px;
+    font-size: 14px; line-height: 1.5; white-space: pre-line; border: 1px solid;
+  }
+  .status.info { display: block; background: var(--roxo-claro); border-color: #d9cdea; color: var(--roxo); }
+  .status.ok   { display: block; background: #e6f4ec; border-color: #bfe2cc; color: #135c37; }
+  .status.erro { display: block; background: #fdecee; border-color: #f4c3c9; color: var(--sos-escuro); }
+
+  .links { width: 100%; display: none; flex-direction: column; gap: 10px; }
+  .links a {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--ok); color: #fff; font-weight: 700; font-size: 15px;
+    padding: 14px; border-radius: 12px;
+  }
+  .links a:active { opacity: .85; }
+  a:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+
+  .emergencia {
+    padding: 14px 22px 32px;
+    background: var(--card);
+    border-top: 1px solid var(--linha);
+  }
+  .emergencia h2 { font-size: 13px; font-weight: 600; color: var(--suave); margin-bottom: 10px; }
+  .emergencia .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .emergencia a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px;
+    background: var(--fundo); border: 1px solid var(--linha);
+    text-decoration: none; color: var(--tinta);
+  }
+  .emergencia .num { font-size: 22px; font-weight: 800; color: var(--roxo); }
+  .emergencia .nome { font-size: 12px; line-height: 1.25; color: var(--suave); font-weight: 500; }
+
+
+  @media (max-width: 480px) {
+    body { background: var(--fundo); overflow: auto; }
+    .iphone { width: 100%; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; background: none; transform: none !important; }
+    .iphone .btn-lado, .island, .home-indicator { display: none; }
+    .screen { width: 100%; height: 100dvh; border-radius: 0; }
+    .statusbar { display: none; }
+    .topo { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+    .emergencia { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="iphone" id="iphone">
+    <i class="btn-lado b-acao"></i><i class="btn-lado b-vol1"></i><i class="btn-lado b-vol2"></i><i class="btn-lado b-power"></i>
+
+    <div class="screen">
+      <div class="island"></div>
+
+      <div class="statusbar" aria-hidden="true">
+        <span id="hora">9:41</span>
+        <span class="icones">
+          <svg viewBox="0 0 18 12" fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 17 12" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0"/><path d="M4 7a6.4 6.4 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1.2" fill="#000" stroke="none"/></svg>
+          <svg viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="#000"/><rect x="24" y="4.2" width="2" height="4.6" rx="1" fill="#000" opacity=".5"/></svg>
+        </span>
+      </div>
+
+      <header class="topo">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+        </div>
+        <div class="marca">
+          <b>Maria</b>
+          <span>Nenhuma a menos</span>
+        </div>
+      </header>
+
+      <main>
+        <div class="titulo">
+          <h1>Você não está sozinha</h1>
+          <p>Em caso de perigo, toque em SOS. Enviamos sua localização para suas pessoas de confiança.</p>
+        </div>
+
+        <div class="sos-area">
+          <button class="btn-panico" id="btnPanico" aria-label="Botão de pânico: enviar alerta com minha localização">SOS</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="links" id="links"></div>
+      </main>
+
+      <nav class="emergencia" aria-label="Telefones de emergência">
+        <h2>Precisa falar com alguém agora?</h2>
+        <div class="par">
+          <a href="tel:180"><span class="num">180</span><span class="nome">Central de Atendimento à Mulher</span></a>
+          <a href="tel:190"><span class="num">190</span><span class="nome">Polícia Militar</span></a>
+        </div>
+      </nav>
+
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const iphone = document.getElementById('iphone');
+function ajustar() {
+  if (window.innerWidth <= 480) { iphone.style.transform = 'none'; return; }
+  const escala = Math.min(1, (window.innerHeight - 24) / 876, (window.innerWidth - 24) / 417);
+  iphone.style.transform = `scale(${escala})`;
+}
+window.addEventListener('resize', ajustar);
+ajustar();
+
+
+const horaEl = document.getElementById('hora');
+function atualizarHora() {
+  const d = new Date();
+  horaEl.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+atualizarHora();
+setInterval(atualizarHora, 30000);
+
+
+const btn      = document.getElementById('btnPanico');
+const statusEl = document.getElementById('status');
+const links    = document.getElementById('links');
+
+
+const CONTATOS = ["88999991111", "88999992222"];   // só números, DDD + número
+const NOME_USUARIA = "Maria (usuária do app)";
+
+function obterLocalizacao() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      return resolve({ lat: -7.2131, lng: -39.3153, simulada: true });
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      ()  => resolve({ lat: -7.2131, lng: -39.3153, simulada: true }),
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
+}
+
+btn.addEventListener('click', async () => {
+  btn.disabled = true;
+  links.style.display = "none";
+  links.innerHTML = "";
+  statusEl.className = "status info";
+  statusEl.textContent = "Capturando sua localização...";
+
+  try {
+    const loc = await obterLocalizacao();
+    statusEl.textContent = "Disparando alerta de emergência...";
+
+    const resp = await fetch('/api/panico', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...loc, contatos: CONTATOS, nome: NOME_USUARIA })
+    });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.erro || "Falha ao gerar alerta.");
+
+    const linhaTelegram = data.enviado_telegram
+      ? "Alerta automático enviado no Telegram!"
+      : "Alerta registrado (verifique o token/chat_id do Telegram no app.py).";
+
+    statusEl.className = "status ok";
+    statusEl.textContent =
+      `${linhaTelegram}\n` +
+      `WhatsApp pronto para ${data.total_contatos} contato(s):` +
+      (loc.simulada ? "\n(localização simulada: Juazeiro do Norte)" : "");
+
+    data.links_whatsapp.forEach((c) => {
+      const a = document.createElement('a');
+      a.href = c.wa_link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = `Enviar para ${c.telefone}`;
+      links.appendChild(a);
+    });
+    links.style.display = "flex";
+  } catch (err) {
+    statusEl.className = "status erro";
+    statusEl.textContent = "Não foi possível gerar o alerta: " + err.message + "\nLigue 180 ou 190 agora.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
