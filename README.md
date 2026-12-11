@@ -1,6 +1,6 @@
 # Maria – Nenhuma a menos
 
-Aplicação web em **Flask** com botão de pânico (**SOS**) que captura a localização (com fallback para Juazeiro do Norte), envia alerta automático no **Telegram**, gera links de **WhatsApp** e guarda o registo em `alertas.log`.
+Aplicação web em **Flask** com botão de pânico (**SOS**) voltada para a região do **Cariri (CE)**, que captura a localização (com fallback para Juazeiro do Norte), envia alerta automático no **Telegram**, gera links de **WhatsApp** e guarda o registo em `alertas.log`.
 
 ## Como rodar
 
