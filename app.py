@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify
 from datetime import datetime
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 import json
 import os
 import requests
@@ -57,8 +58,10 @@ def panico():
     if lat is None or lng is None:
         return jsonify({"ok": False, "erro": "Localização não informada"}), 400
 
+    fuso_br   = ZoneInfo("America/Fortaleza")
+    agora     = datetime.now(fuso_br)
     link_maps = f"https://www.google.com/maps?q={lat},{lng}"
-    horario   = datetime.now().strftime("%d/%m/%Y às %H:%M")
+    horario   = agora.strftime("%d/%m/%Y às %H:%M")
 
     mensagem = (
         f"🚨 ALERTA MARIA 🚨\n\n"
@@ -82,7 +85,7 @@ def panico():
         })
 
     alerta = {
-        "timestamp": datetime.now().isoformat(),
+        "timestamp": agora.isoformat(),
         "nome": nome,
         "lat": lat,
         "lng": lng,
